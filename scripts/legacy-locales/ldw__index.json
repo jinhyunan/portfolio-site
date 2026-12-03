@@ -314,5 +314,21 @@
   [
     "tools over tokens, models behind gates.",
     "토큰보다 도구, 모델은 검증 게이트 뒤에."
+  ],
+  [
+    "When should the camera sound an alert?",
+    "전방 카메라는 언제 경보를 울려야 할까?"
+  ],
+  [
+    "On held-out roads, five rounds of tuning reduced unmatched proximity alarms from 9 to 3. Both rules detected 4 of 6 reference events. Median detection delay increased from 0.05 to 0.25 seconds.",
+    "다섯 차례 조정한 정책을 별도 시험 도로에 적용했습니다. 짝이 없는 차선 접근 경보는 9건에서 3건으로 줄었고, 두 규칙 모두 기준 이벤트 6건 중 4건을 검출했습니다. 검출 지연 중앙값은 0.05초에서 0.25초로 늘었습니다."
+  ],
+  [
+    "The reference comes from hand-labeled lane positions at one image height. Six of twenty test clips had enough geometry to score, covering 60 of 200 seconds. Actual vehicle departure and driver intent require separate labels.",
+    "기준 이벤트는 영상의 한 높이에서 사람이 표시한 차선 위치로 만들었습니다. 시험 20클립 중 6클립에 평가 가능한 기준이 있었고, 200초 중 60초를 채점했습니다. 실제 차량 이탈과 운전자 의도는 별도 라벨이 필요합니다."
+  ],
+  [
+    "Replay harness and per-clip results",
+    "재생 하네스와 클립별 평가 결과"
   ]
 ]
