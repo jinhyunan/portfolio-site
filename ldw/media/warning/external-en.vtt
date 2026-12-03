@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00.100 --> 00:04.436
+Finding the lane and warning the driver at the right moment are two different problems.
+
+00:04.436 --> 00:07.177
+Let's follow a warning from a road image to a decision.
+
+00:07.567 --> 00:09.935
+The original algorithm picked lines from edges.
+
+00:09.935 --> 00:13.109
+The heatmap now predicts marking positions at thirteen heights.
+
+00:13.109 --> 00:15.981
+Both warning policies use exactly the same model weights.
+
+00:16.367 --> 00:18.934
+These clips have lane markings labeled by people.
+
+00:18.934 --> 00:20.716
+They have no departure timestamps.
+
+00:20.716 --> 00:26.951
+Our proxy event starts when a marking comes within twelve percent of the image width from the center at the chosen row.
+
+00:27.333 --> 00:29.595
+Each reference interval can match one alarm.
+
+00:29.595 --> 00:32.473
+An extra alarm during that interval counts as unmatched.
+
+00:32.473 --> 00:36.379
+Frames with insufficient reference geometry stay outside the scoring window.
+
+00:36.767 --> 00:39.681
+We compared five policy families on validation drives.
+
+00:39.681 --> 00:45.133
+The selected rule waits for three consecutive near samples, then uses a slightly wider exit boundary.
+
+00:45.133 --> 00:48.156
+Every decision uses only observations already available.
+
+00:48.567 --> 00:50.726
+Watch the two policies on the same drive.
+
+00:50.726 --> 00:52.623
+Both see the same marking estimates.
+
+00:52.623 --> 00:54.730
+This road clip illustrates the behavior.
+
+00:54.730 --> 00:57.417
+The scores come from a separate set of test drives.
+
+00:57.800 --> 01:00.126
+This timeline comes from a held-out road.
+
+01:00.126 --> 01:03.134
+The original policy issued six unmatched alerts here.
+
+01:03.134 --> 01:08.411
+The new rule removed all six, but both policies missed the two reference events on this clip.
+
+01:08.800 --> 01:12.515
+Across the scored test footage, unmatched alarms fell from nine to three.
+
+01:12.515 --> 01:15.162
+Both policies detected four of six reference events.
+
+01:15.162 --> 01:18.877
+Median onset delay rose from fifty to two hundred and fifty milliseconds.
+
+01:19.267 --> 01:23.513
+Only sixty of two hundred test seconds had enough reference geometry to score.
+
+01:23.513 --> 01:27.160
+We reduced repeated proximity alerts at a measurable cost in delay.
+
+01:27.160 --> 01:32.332
+Real departure performance now needs longer drives labeled for crossing time and driver intent.
+
+01:33.233 --> 01:35.527
+The pilot had sixty scorable seconds.
+
+01:35.527 --> 01:42.840
+This time, we froze both warning rules and tested every one of a thousand Argoverse driving logs across six US cities.
+
+01:42.840 --> 01:44.947
+None were used to train the model.
+
+01:45.300 --> 01:47.786
+Recorded time and negative exposure are different.
+
+01:47.786 --> 01:51.414
+We matched moving vehicle poses to lane boundaries on an independent map.
+
+01:51.414 --> 01:54.994
+A clear reference requires both marked boundaries to be far enough away.
+
+01:55.367 --> 01:59.343
+We counted new alarms that started on consecutive clear reference samples.
+
+01:59.343 --> 02:01.546
+The immediate policy triggered 683 times.
+
+02:01.546 --> 02:06.006
+The three-sample confirmation rule triggered 275 times on exactly the same footage.
+
+02:06.367 --> 02:07.333
+What did that cost?
+
+02:07.333 --> 02:12.674
+Out of 141 mapped proximity intervals, the immediate rule detected 89, and the selected rule detected 61.
+
+02:12.674 --> 02:18.625
+We separately checked whether each warning was active when the vehicle position crossed into an adjacent mapped lane.
+
+02:19.000 --> 02:21.627
+The city breakdown shows where the onsets occurred.
+
+02:21.627 --> 02:24.769
+Each city contributed a different amount of scorable driving.
+
+02:24.769 --> 02:28.787
+The report includes the negative exposure and the rate per hour for each city.
+
+02:29.167 --> 02:32.798
+We also expanded the original image-based replay to sixty-six clips.
+
+02:32.798 --> 02:37.604
+Unmatched alarms fell from sixteen to four, and both rules matched seven of eleven events.
+
+02:37.604 --> 02:40.541
+Unintended departures still require independent labels.

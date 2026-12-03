@@ -79,28 +79,29 @@
   </p>
 </header>
 <section id="warning-replay">
-  <h2>When should the camera sound an alert?</h2>
-  <p>On held-out roads, five rounds of tuning reduced unmatched proximity alarms from 9 to 3. Both rules detected 4 of 6 reference events. Median detection delay increased from 0.05 to 0.25 seconds.</p>
-  <video id="warning-film" controls playsinline preload="metadata" width="1280" height="720" style="display:block;width:100%;height:auto" poster="media/warning/poster-en.jpg" src="media/warning/warning-en.mp4">
-    <track kind="captions" srclang="en" label="English" src="media/warning/en.vtt">
+  <h2>How often does a lane warning trigger on clear driving?</h2>
+  <p>We replayed two frozen rules on all 1,000 short Argoverse 2 Sensor logs from six cities. Across 72 min 58 s of independent negative reference, new alarm onsets went from 683 to 275 (561.6 to 226.1 per negative hour).</p>
+  <video id="warning-film" controls playsinline preload="metadata" width="1280" height="720" style="display:block;width:100%;height:auto" poster="media/warning/external-poster-en.jpg" src="media/warning/external-en.mp4">
+    <track kind="captions" srclang="en" label="English" src="media/warning/external-en.vtt">
   </video>
-  <p data-no-translate><a href="media/warning/warning-en.mp4" lang="en">English film · 1:33</a> &nbsp; / &nbsp; <a href="media/warning/warning-ko.mp4" lang="ko">한국어 영상 · 1:17</a></p>
-  <p>The reference comes from hand-labeled lane positions at one image height. Six of twenty test clips had enough geometry to score, covering 60 of 200 seconds. Actual vehicle departure and driver intent require separate labels.</p>
-  <a class="cta" href="https://github.com/jinhyunan/lane-departure-warning-rebuild/tree/main/modern_rebuild/data/experiments/warning_replay">Replay harness and per-clip results</a>
+  <p data-no-translate><a href="media/warning/external-en.mp4" lang="en">English film · 2:41</a> &nbsp; / &nbsp; <a href="media/warning/external-ko.mp4" lang="ko">한국어 영상 · 2:16</a></p>
+  <p>The immediate rule matched 89 of 141 mapped proximity events; the selected rule matched 61. Fewer alarms came with more missed approaches. The map checks the ego origin against a 0.90 m boundary distance. Driver intent and tire crossings need separate labels.</p>
+  <p>The original VIL100 replay also grew from 20 to 66 clips. Across 189.8 scored seconds, unmatched episodes fell from 16 to 4 and both rules detected 7 of 11 reference events.</p>
+  <a class="cta" href="https://github.com/jinhyunan/lane-departure-warning-rebuild/tree/main/modern_rebuild/data/experiments/warning_external">External audit, city breakdown and reproducible traces</a>
 </section>
 <script>
 (() => {
   const player = document.getElementById('warning-film');
   function selectFilm() {
     const lang = document.documentElement.lang === 'ko' ? 'ko' : 'en';
-    const source = 'media/warning/warning-' + lang + '.mp4';
+    const source = 'media/warning/external-' + lang + '.mp4';
     if (player.getAttribute('src') === source) return;
     player.pause();
-    player.poster = 'media/warning/poster-' + lang + '.jpg';
+    player.poster = 'media/warning/external-poster-' + lang + '.jpg';
     const captions = player.querySelector('track');
     captions.srclang = lang;
     captions.label = lang === 'ko' ? '한국어' : 'English';
-    captions.src = 'media/warning/' + lang + '.vtt';
+    captions.src = 'media/warning/external-' + lang + '.vtt';
     player.src = source;
     player.load();
   }
