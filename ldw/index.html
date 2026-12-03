@@ -78,6 +78,37 @@
     I wrote this lane departure warning (LDW) algorithm for my 2013 undergraduate thesis. Its only surviving copy was OpenCV 2.x C/C++ code printed in the PDF appendix. Thirteen years later, I restored that code, measured where its assumptions failed, and modernized one element at a time while retaining the evidence.
   </p>
 </header>
+<section id="warning-replay">
+  <h2>When should the camera sound an alert?</h2>
+  <p>On held-out roads, five rounds of tuning reduced unmatched proximity alarms from 9 to 3. Both rules detected 4 of 6 reference events. Median detection delay increased from 0.05 to 0.25 seconds.</p>
+  <video id="warning-film" controls playsinline preload="metadata" width="1280" height="720" style="display:block;width:100%;height:auto" poster="media/warning/poster-en.jpg" src="media/warning/warning-en.mp4">
+    <track kind="captions" srclang="en" label="English" src="media/warning/en.vtt">
+  </video>
+  <p data-no-translate><a href="media/warning/warning-en.mp4" lang="en">English film · 1:33</a> &nbsp; / &nbsp; <a href="media/warning/warning-ko.mp4" lang="ko">한국어 영상 · 1:17</a></p>
+  <p>The reference comes from hand-labeled lane positions at one image height. Six of twenty test clips had enough geometry to score, covering 60 of 200 seconds. Actual vehicle departure and driver intent require separate labels.</p>
+  <a class="cta" href="https://github.com/jinhyunan/lane-departure-warning-rebuild/tree/main/modern_rebuild/data/experiments/warning_replay">Replay harness and per-clip results</a>
+</section>
+<script>
+(() => {
+  const player = document.getElementById('warning-film');
+  function selectFilm() {
+    const lang = document.documentElement.lang === 'ko' ? 'ko' : 'en';
+    const source = 'media/warning/warning-' + lang + '.mp4';
+    if (player.getAttribute('src') === source) return;
+    player.pause();
+    player.poster = 'media/warning/poster-' + lang + '.jpg';
+    const captions = player.querySelector('track');
+    captions.srclang = lang;
+    captions.label = lang === 'ko' ? '한국어' : 'English';
+    captions.src = 'media/warning/' + lang + '.vtt';
+    player.src = source;
+    player.load();
+  }
+  new MutationObserver(selectFilm).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  selectFilm();
+})();
+</script>
+
 
 <section>
   <span class="num">01</span>
