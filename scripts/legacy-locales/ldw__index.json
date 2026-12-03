@@ -330,5 +330,25 @@
   [
     "Replay harness and per-clip results",
     "재생 하네스와 클립별 평가 결과"
+  ],
+  [
+    "How often does a lane warning trigger on clear driving?",
+    "차선에서 충분히 떨어져 있을 때 경보는 얼마나 울렸을까?"
+  ],
+  [
+    "We replayed two frozen rules on all 1,000 short Argoverse 2 Sensor logs from six cities. Across 72 min 58 s of independent negative reference, new alarm onsets went from 683 to 275 (561.6 to 226.1 per negative hour).",
+    "6개 도시의 Argoverse 2 Sensor 약 16초짜리 주행 기록 1,000개에 기존 두 경보 규칙을 그대로 적용했습니다. 지도와 차량 위치로 확인한 정상 구간 72분 58초에서 경보가 새로 켜진 횟수는 683건에서 275건으로 바뀌었습니다. 정상 주행 한 시간당 561.6건에서 226.1건입니다."
+  ],
+  [
+    "The immediate rule matched 89 of 141 mapped proximity events; the selected rule matched 61. Fewer alarms came with more missed approaches. The map checks the ego origin against a 0.90 m boundary distance. Driver intent and tire crossings need separate labels.",
+    "지도상 근접 이벤트 141건 중 즉시 경보는 89건, 선택한 경보는 61건을 잡았습니다. 오경보가 줄었지만 놓친 접근도 늘었습니다. 지도 기준은 차량 위치 기준점과 표시 차선 경계 사이의 거리 0.90m입니다. 운전자 의도와 바퀴의 실제 차선 침범은 별도 라벨이 필요합니다."
+  ],
+  [
+    "The original VIL100 replay also grew from 20 to 66 clips. Across 189.8 scored seconds, unmatched episodes fell from 16 to 4 and both rules detected 7 of 11 reference events.",
+    "기존 VIL100 시험도 20개에서 66개 클립으로 늘렸습니다. 채점 가능한 189.8초에서 짝이 없는 경보는 16건에서 4건으로 줄었고, 두 규칙 모두 기준 이벤트 11건 중 7건을 검출했습니다."
+  ],
+  [
+    "External audit, city breakdown and reproducible traces",
+    "외부 시험·도시별 결과·재현용 기록"
   ]
 ]
